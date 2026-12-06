@@ -17,6 +17,8 @@ After restarting or re-adding the port, check visibility again; GitHub may retur
 
 A forwarded port marked private may block OAuth provider callbacks or other members. Public visibility exposes the sign-in page, so use private credentials and active session checks. `Secure` cookies remain valid because the browser sees HTTPS. The app uses `location.host` and the page scheme for WSS. Do not expose internal plain HTTP directly on the internet.
 
+Codespaces may rewrite the browser's `Origin` header to `http://localhost:3000` when forwarding to the container. The BSL backend accepts that specific proxy value only when the forwarded `Host` also matches `baseUrl`; it still requires an authenticated session for `/signal`. If Join Call closes immediately, check the BSL terminal for a non-sensitive `path mismatch`, `origin mismatch`, or `missing session` message, and verify the public URL and port configuration.
+
 ## Connectivity
 
 This is a peer-to-peer mesh with up to eight participants. Each browser must reach the signaling server and exchange ICE candidates. The default public STUN server assists address discovery. Strict NATs, campus firewalls, or symmetric NAT can still prevent media connections; obtain and configure a trusted TURN service if the live test shows ICE failures. Test from distinct networks before recording.

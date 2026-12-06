@@ -2,7 +2,7 @@
 
 **Group:** APCIDA  
 **Date:** 6 December 2026  
-**Status:** Application prepared; runtime integration and live demonstration remain blocked by the current macOS environment, private credentials, and group participation.
+**Status:** User screenshots confirm BSL v1.3.4, public login page, and GitHub sign in in Codespaces. Joining the call currently closes signaling. A Codespaces Origin-handling fix is prepared locally and needs deployment and retesting; Google sign in and the full-group demo remain pending.
 
 ## Requirement status
 
@@ -11,11 +11,11 @@
 | Official starter and attribution | COMPLETE | `app.bzg`, `public/index.html`, manifest, `.gitattributes`, and original MIT `LICENSE` retained and adapted. |
 | Safe config and certificate exclusion | COMPLETE | `.gitignore` and `config.example.bzg` added; ignore rules checked. No starter `config.bzg` or Git history copied. |
 | BSL backend architecture | COMPLETE in source; runtime unverified | OAuth, sessions, signaling, and chat remain in `app.bzg`. Added configurable port/TLS for a hosting proxy. |
-| BSL v1.3.4 installation | BLOCKED | `bonezegei` and `bzg` unavailable on this Mac. Devcontainer provides Linux installer with a v1.3.4 gate. |
-| Google and GitHub OAuth | PARTIAL | Routes and configuration guide prepared; live flows require private credentials and BSL runtime. |
+| BSL v1.3.4 installation | COMPLETE in Codespaces | User screenshot showed interpreter v1.3.4 on Linux; unavailable on this Mac. |
+| Google and GitHub OAuth | PARTIAL | GitHub sign in succeeded in user screenshot. Google sign in and error handling remain untested. |
 | Local HTTPS | PARTIAL | Certificate instructions and direct TLS configuration prepared; startup cannot be tested here. |
-| Shared Codespaces HTTPS/WSS | PARTIAL | Devcontainer and proxy settings prepared; must test actual port visibility, OAuth callbacks, and WSS. |
-| Login UI redesign | COMPLETE in source; visual test pending | Branded responsive split screen, provider buttons, loading/error states. |
+| Shared Codespaces HTTPS/WSS | PARTIAL | Public HTTPS page and GitHub callback worked. WSS signaling disconnected on Join Call; a Host-checked proxy Origin fix is prepared locally and needs retest. |
+| Login UI redesign | COMPLETE on desktop; mobile test pending | User screenshot showed branded login page. |
 | Video calling and chat redesign | COMPLETE in source; live test pending | Responsive grid, local preview, avatars/fallbacks, controls, count/status, drawer, chat bubbles. |
 | Full group video call | BLOCKED | Requires three members, provider logins, cameras/mics, and a shared live server. |
 | README and guides | PARTIAL | Written with explicit missing outputs, usernames, contributions, screenshots, and video URL. |
@@ -38,7 +38,7 @@
 
 ## Actual verification
 
-JavaScript syntax, JSON syntax, static DOM IDs/routes, and ignore rules passed. BSL commands returned `command not found`, and Docker had no running daemon. Browser control was unavailable, so visual layout and interaction tests remain unverified. See [test report](docs/TEST_REPORT.md) for every PASS, BLOCKED, and NOT TESTED result.
+JavaScript syntax, JSON syntax, static DOM IDs/routes, and ignore rules passed locally. User screenshots show a successful BSL v1.3.4 check, rendered desktop UI, and GitHub sign in in Codespaces. A Join Call attempt showed `Signaling disconnected`; the revised `app.bzg` has not been deployed or retested. Local BSL commands returned `command not found`, and Docker had no running daemon. See [test report](docs/TEST_REPORT.md) for every PASS, FAIL, BLOCKED, and NOT TESTED result.
 
 ## Exact next commands
 

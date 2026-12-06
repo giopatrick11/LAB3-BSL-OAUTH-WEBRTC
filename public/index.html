@@ -449,7 +449,7 @@
         };
         socket.onerror = () => setStatus("Could not connect to the signaling server.");
         socket.onclose = () => {
-          if (myGeneration === generation) cleanup("Signaling disconnected. The call may be full or your session may have expired.");
+          if (myGeneration === generation) cleanup("Signaling disconnected. Please retry or contact the meeting host.");
         };
       } catch (error) {
         console.error("Could not start call:", error);

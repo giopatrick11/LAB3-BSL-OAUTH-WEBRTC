@@ -76,6 +76,20 @@ function profileField(profile, key) {
     }
 }
 
+function isAllowedOrigin() {
+    var origin = server.getHeader("Origin");
+    if (origin == baseUrl) {
+        return true;
+    }
+    // Codespaces rewrites the public Origin to its internal HTTP address.
+    // Require the forwarded Host to match our configured public URL too.
+    if (useTls == false && origin == "http://localhost:" + serverPort) {
+        var host = server.getHeader("Host");
+        return host != null && ("https://" + host) == baseUrl;
+    }
+    return false;
+}
+
 server.get = function (path, request) {
     server.addHeader("Cache-Control: no-store");
     if (path == "/") {
@@ -112,7 +126,7 @@ server.get = function (path, request) {
 server.post = function (path, request) {
     server.addHeader("Cache-Control: no-store");
     if (path == "/logout") {
-        if (server.getHeader("Origin") != baseUrl) {
+        if (!isAllowedOrigin()) {
             server.sendResponse("Invalid request origin.", "text/plain", 403);
         } else {
             var sessionId = server.getCookie("bsl_session");
@@ -137,7 +151,15 @@ server.post = function (path, request) {
 
 server.onConnect = function (clientId, path) {
     var profileJson = server.oauthSessionGet();
-    if (path != "/signal" || server.getHeader("Origin") != baseUrl || profileJson == null) {
+    var originAllowed = isAllowedOrigin();
+    if (path != "/signal" || !originAllowed || profileJson == null) {
+        if (path != "/signal") {
+            print("Signaling connection rejected: path mismatch.");
+        } else if (!originAllowed) {
+            print("Signaling connection rejected: origin mismatch.");
+        } else {
+            print("Signaling connection rejected: missing session.");
+        }
         server.close(clientId);
     } else {
         var profile = parseJSON(profileJson);
