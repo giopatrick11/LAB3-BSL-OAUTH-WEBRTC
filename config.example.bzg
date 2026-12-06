@@ -1,6 +1,7 @@
 // Copy to config.bzg, then replace OAuth placeholders privately.
 // Local HTTPS: port 443 and useTls = true.
 // Codespaces: port 3000 and useTls = false; the public URL must use HTTPS.
+// Docker local: container port 443, useTls = true, baseUrl = "https://localhost:8443".
 var googleClientId = "YOUR_GOOGLE_CLIENT_ID";
 var googleClientSecret = "YOUR_GOOGLE_CLIENT_SECRET";
 var githubClientId = "YOUR_GITHUB_CLIENT_ID";

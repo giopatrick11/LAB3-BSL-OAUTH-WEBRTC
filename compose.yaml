@@ -1,0 +1,39 @@
+services:
+  syncmeet:
+    build: .
+    platform: linux/amd64
+    tty: true
+    expose:
+      - "443"
+    volumes:
+      - type: bind
+        source: ./config.bzg
+        target: /app/config.bzg
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./cert
+        target: /app/cert
+        read_only: true
+        bind:
+          create_host_path: false
+  websocket_proxy:
+    image: nginx:stable-alpine
+    depends_on:
+      - syncmeet
+    ports:
+      - "${SYNCMEET_BIND_IP:-127.0.0.1}:${SYNCMEET_HOST_PORT:-8443}:443"
+    volumes:
+      - type: bind
+        source: ./docker/nginx.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./cert
+        target: /etc/nginx/cert
+        read_only: true
+        bind:
+          create_host_path: false

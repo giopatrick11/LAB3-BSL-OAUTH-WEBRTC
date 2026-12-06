@@ -48,6 +48,10 @@ config.example.bzg      Safe template; copy privately to config.bzg
 package.json            BSL http package manifest
 public/index.html       Redesigned login and meeting application
 .devcontainer/          Linux Codespaces setup
+Dockerfile              Linux BSL container image
+compose.yaml            Local HTTPS container run configuration
+.dockerignore           Excludes private files from the image build
+docker/nginx.conf        WebSocket-compatible local HTTPS proxy
 LICENSE                 Original MIT license
 references/             Local lab materials, ignored by Git
 docs/                   Guides, evidence directories, test report
@@ -71,6 +75,8 @@ bzg run
 Replace only the OAuth placeholders in the ignored `config.bzg`. Local defaults use `https://localhost`, port 443, and direct TLS. Binding port 443 may require elevated privileges on Linux/macOS; use a suitable supported environment and follow its least-privilege port setup. Open `https://localhost` and accept the self-signed certificate warning for local development. Other group members cannot access your localhost.
 
 **Codespaces:** Open the repository in a Linux x86_64 Codespace. The devcontainer installs the official Linux `.deb` and stops if its reported version is not v1.3.4. Set `serverPort = 3000`, `useTls = false`, and `baseUrl` and redirect URIs to the exact public HTTPS forwarded URL in the ignored config. Forward port 3000 with visibility appropriate for the team and OAuth providers. Then run `bzg install` and `bzg run`. Detailed steps: [deployment guide](docs/DEPLOYMENT_GUIDE.md).
+
+**Docker outside Codespaces:** Use [Docker setup](docs/DOCKER_GUIDE.md) for a local HTTPS test at `https://localhost:8443`. The image checks BSL v1.3.4 and installs the BSL package; private config and certificates are mounted at run time. For a short group test, a Cloudflare Quick Tunnel can supply a temporary public HTTPS URL. A stable public host or named tunnel is better for a repeatable demo.
 
 ## OAuth setup
 

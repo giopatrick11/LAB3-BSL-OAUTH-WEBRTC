@@ -1,0 +1,6 @@
+# Only application source enters the build context. Private config and keys are mounted at run time.
+**
+!app.bzg
+!package.json
+!public/
+!public/**

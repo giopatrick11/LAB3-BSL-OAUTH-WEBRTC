@@ -1,5 +1,7 @@
 # HTTPS and shared deployment
 
+For a container-based alternative, see [Docker setup](DOCKER_GUIDE.md). Local Docker uses `https://localhost:8443`; a full-group demo outside Codespaces needs a public host and trusted HTTPS.
+
 ## Local option
 
 Use the certificate command in [setup guide](SETUP_GUIDE.md), `serverPort = 443`, and `useTls = true`. The BSL server terminates HTTPS/WSS itself. This option is for one machine unless that machine is securely reachable by all members and the OAuth callback URL is a valid shared host. Browsers require a secure context for media access.
