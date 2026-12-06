@@ -1,0 +1,29 @@
+# Lab reference materials
+/references/
+
+# OAuth configuration and TLS credentials
+config.bzg
+cert/
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+*.log
+/logs/
+*.pid
+
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

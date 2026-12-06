@@ -1,0 +1,14 @@
+// Copy to config.bzg, then replace OAuth placeholders privately.
+// Local HTTPS: port 443 and useTls = true.
+// Codespaces: port 3000 and useTls = false; the public URL must use HTTPS.
+var googleClientId = "YOUR_GOOGLE_CLIENT_ID";
+var googleClientSecret = "YOUR_GOOGLE_CLIENT_SECRET";
+var githubClientId = "YOUR_GITHUB_CLIENT_ID";
+var githubClientSecret = "YOUR_GITHUB_CLIENT_SECRET";
+var baseUrl = "https://localhost";
+var googleRedirectUri = "https://localhost/google-callback";
+var githubRedirectUri = "https://localhost/github-callback";
+var certificatePath = "cert/cert.pem";
+var privateKeyPath = "cert/key.pem";
+var serverPort = 443;
+var useTls = true;

@@ -1,0 +1,13 @@
+{
+ "name": "syncmeet",
+ "version": "1.0.0",
+ "description": "APCIDA Lab 3 BSL OAuth and WebRTC video calling",
+ "main": "app.bzg",
+ "scripts": {
+ "start": "bonezegei app.bzg"
+ },
+ "dependencies": {
+  "http": "^1.0.0"
+ },
+ "license": "MIT"
+}

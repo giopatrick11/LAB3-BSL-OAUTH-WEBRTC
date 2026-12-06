@@ -1,0 +1,12 @@
+{
+  "name": "SyncMeet BSL Lab 3",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "postCreateCommand": "bash .devcontainer/install-bsl.sh",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "SyncMeet BSL server",
+      "onAutoForward": "notify"
+    }
+  }
+}
