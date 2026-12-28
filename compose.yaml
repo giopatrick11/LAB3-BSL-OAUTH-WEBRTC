@@ -22,6 +22,7 @@ services:
     image: nginx:stable-alpine
     depends_on:
       - syncmeet
+      - turn_credentials
     ports:
       - "${SYNCMEET_BIND_IP:-127.0.0.1}:${SYNCMEET_HOST_PORT:-8443}:443"
     volumes:
@@ -34,6 +35,24 @@ services:
       - type: bind
         source: ./cert
         target: /etc/nginx/cert
+        read_only: true
+        bind:
+          create_host_path: false
+  turn_credentials:
+    image: python:3.12-alpine
+    command: ["python", "/app/turn_credentials.py"]
+    environment:
+      TURN_KEY_ID: ${TURN_KEY_ID:-}
+      TURN_KEY_API_TOKEN: ${TURN_KEY_API_TOKEN:-}
+      PYTHONDONTWRITEBYTECODE: "1"
+    read_only: true
+    cap_drop:
+      - ALL
+    user: "65534:65534"
+    volumes:
+      - type: bind
+        source: ./docker/turn_credentials.py
+        target: /app/turn_credentials.py
         read_only: true
         bind:
           create_host_path: false

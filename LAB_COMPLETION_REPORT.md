@@ -2,7 +2,7 @@
 
 **Group:** APCIDA  
 **Date:** 6 December 2026  
-**Status:** User screenshots confirm BSL v1.3.4, a public login page, and GitHub sign in in Codespaces. Docker with a Cloudflare Quick Tunnel now supports two signed-in participants and chat. Remote camera and microphone did not work in the two-user test. Google sign in and the full-group demo remain pending.
+**Status:** User screenshots confirm BSL v1.3.4, a public login page, and GitHub sign in in Codespaces. Docker with a Cloudflare Quick Tunnel and TURN now supports three-person video, audio, and chat by user report. Google sign in, saved demo evidence, and submission remain pending.
 
 ## Requirement status
 
@@ -15,11 +15,11 @@
 | Google and GitHub OAuth | PARTIAL | GitHub sign in succeeded in Codespaces and local Docker by user report. Google sign in and error handling remain untested. |
 | Local HTTPS | COMPLETE for startup | The local Docker HTTPS endpoint returned HTTP 200 and the user signed in through the local page. |
 | Shared Codespaces HTTPS/WSS | PARTIAL | Public HTTPS page and GitHub callback worked. WSS signaling still disconnected on Join Call after the Host-checked proxy Origin fix was deployed; inspect the BSL server log. |
-| Docker alternative | PARTIAL | The Ubuntu 24.04 image built with BSL v1.3.4, local HTTPS returned HTTP 200, and the user reported GitHub sign in and Join Call working. Through a public tunnel, two users joined and exchanged chat messages, but remote media did not work. |
-| Cloudflare Quick Tunnel | PARTIAL | Public HTTPS, GitHub sign in, two-user signaling, and chat work by user screenshots. BSL rejected Cloudflare's `Sec-Websocket-Key` capitalization before signaling; a local Nginx proxy now forwards the expected spelling. Remote camera and microphone failed in the two-user test. |
+| Docker alternative | COMPLETE for live group test by user report | The Ubuntu 24.04 image built with BSL v1.3.4, local HTTPS returned HTTP 200, and GitHub sign in worked. Through the public tunnel and Cloudflare TURN, the user reported a three-person video/audio call and chat. Saved evidence remains pending. |
+| Cloudflare Quick Tunnel | COMPLETE for live group test by user report | Public HTTPS, GitHub sign in, and chat worked by user screenshots. Nginx normalizes the WebSocket header spelling BSL expects; a type-based BSL signal guard forwards WebRTC frames; Cloudflare TURN supplies relay credentials. The user reported all three participants could see and hear each other. |
 | Login UI redesign | COMPLETE on desktop; mobile test pending | User screenshot showed branded login page. |
 | Video calling and chat redesign | COMPLETE in source; live test pending | Responsive grid, local preview, avatars/fallbacks, controls, count/status, drawer, chat bubbles. |
-| Full group video call | BLOCKED | Requires three members, provider logins, cameras/mics, and a shared live server. |
+| Full group video call | COMPLETE by user report | All three members joined the public room and the user reported each could see and hear both others after Cloudflare TURN was enabled. A browser relay candidate test returned true. Record and save the final demo evidence before submission. |
 | README and guides | PARTIAL | Written with explicit missing outputs, usernames, contributions, screenshots, and video URL. |
 | GitHub group repository and MOLE submission | PARTIAL | The group repository and two commits exist on GitHub. MOLE submission and final evidence remain pending. |
 
@@ -31,7 +31,7 @@
 - `.gitattributes`, `LICENSE`: copied from starter without license edits.
 - `.gitignore`, `config.example.bzg`: safe configuration.
 - `.devcontainer/devcontainer.json`, `.devcontainer/install-bsl.sh`: Linux Codespaces setup.
-- `Dockerfile`, `compose.yaml`, `.dockerignore`, `docker/nginx.conf`, `docs/DOCKER_GUIDE.md`: local Linux container and WebSocket proxy option.
+- `Dockerfile`, `compose.yaml`, `.dockerignore`, `docker/nginx.conf`, `docker/turn_credentials.py`, `.env.example`, `docs/DOCKER_GUIDE.md`: local Linux container, WebSocket proxy, and optional Cloudflare TURN credential service.
 - `README.md`, `LAB_COMPLETION_REPORT.md`, `docs/`: lab documentation, test report, evidence directories.
 - `references/`: local manuals remain ignored and were not moved into application source.
 
@@ -41,7 +41,7 @@
 
 ## Actual verification
 
-JavaScript syntax, JSON syntax, static DOM IDs/routes, and ignore rules passed locally. User screenshots show a successful BSL v1.3.4 check, rendered desktop UI, and GitHub sign in in Codespaces. A Codespaces Join Call attempt still showed `Signaling disconnected` after the revised `app.bzg` was deployed. Local BSL commands returned `command not found`. The Docker image built, its HTTPS endpoint returned HTTP 200, and user screenshots showed a two-person public room and exchanged chat messages. Remote audio/video failed in that test. See [test report](docs/TEST_REPORT.md) for every PASS, FAIL, BLOCKED, and NOT TESTED result.
+JavaScript syntax, JSON syntax, static DOM IDs/routes, and ignore rules passed locally. User screenshots show a successful BSL v1.3.4 check, rendered desktop UI, and GitHub sign in in Codespaces. A Codespaces Join Call attempt showed `Signaling disconnected`; the Docker tunnel path is the tested path. Local BSL commands returned `command not found`. The Docker image built, its HTTPS endpoint returned HTTP 200, Nginx protected `/api/ice` from unsigned visitors, and a signed-in browser gathered a Cloudflare TURN relay candidate. The user reported a working three-person video/audio call and chat. See [test report](docs/TEST_REPORT.md) for evidence limits.
 
 ## Exact next commands
 

@@ -155,7 +155,25 @@
     const emptyStage = document.getElementById("empty-stage");
     const participantCount = document.getElementById("participant-count");
     const enabled = { video: true, audio: true };
-    const iceServers = [{ urls: "stun:stun.l.google.com:19302" }];
+    let iceServers = [{ urls: "stun:stun.l.google.com:19302" }];
+    let turnUnavailable = false;
+
+    async function loadIceServers() {
+      const response = await fetch("/api/ice", { cache: "no-store" });
+      // The direct BSL setup has no TURN sidecar and can still use STUN.
+      if (response.status === 404 || response.status === 502) {
+        turnUnavailable = true;
+        return [{ urls: "stun:stun.l.google.com:19302" }];
+      }
+      if (!response.ok) throw new Error(`ICE configuration request failed (${response.status})`);
+      const result = await response.json();
+      if (!Array.isArray(result.iceServers) || !result.iceServers.length ||
+          result.iceServers.some(server => !server || !server.urls)) {
+        throw new Error("ICE configuration response is invalid");
+      }
+      turnUnavailable = result.turnConfigured === false;
+      return result.iceServers;
+    }
 
     let stream = null;
     let socket = null;
@@ -362,7 +380,7 @@
         selfUser = message.user;
         setChatReady(true);
         updateCount();
-        setStatus("Waiting for participants...");
+        setStatus(turnUnavailable ? "TURN unavailable; direct connections may fail." : "Waiting for participants...");
         return;
       }
       if (message.kind === "left") {
@@ -426,7 +444,12 @@
       audioToggle.disabled = true;
       const myGeneration = ++generation;
       setStatus("Preparing your call...");
+      let mediaRequested = false;
       try {
+        const configuredIceServers = await loadIceServers();
+        if (myGeneration !== generation) return;
+        iceServers = configuredIceServers;
+        mediaRequested = true;
         const acquired = enabled.video || enabled.audio
           ? await navigator.mediaDevices.getUserMedia({ video: enabled.video, audio: enabled.audio })
           : new MediaStream();
@@ -440,7 +463,9 @@
         videoToggle.disabled = false;
         audioToggle.disabled = false;
         socket = new WebSocket(`${location.protocol === "https:" ? "wss:" : "ws:"}//${location.host}/signal`);
-        socket.onopen = () => setStatus("Connected to signaling server...");
+        socket.onopen = () => setStatus(turnUnavailable
+          ? "Connected to signaling. TURN unavailable; direct connections may fail."
+          : "Connected to signaling server...");
         socket.onmessage = event => {
           messages = messages.then(() => handleMessage(event.data, myGeneration)).catch(error => {
             console.error("WebRTC signaling error:", error);
@@ -453,7 +478,9 @@
         };
       } catch (error) {
         console.error("Could not start call:", error);
-        if (myGeneration === generation) cleanup("Could not access the selected devices or start signaling.");
+        if (myGeneration === generation) cleanup(mediaRequested
+          ? "Could not access the selected devices or start signaling."
+          : "Could not load call network settings. Check the TURN service and retry.");
       }
     });
     async function toggleMedia(kind, button) {

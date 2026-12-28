@@ -4,7 +4,7 @@
 
 SyncMeet is a browser-based team meeting room built on the instructor's Bonezegei Scripting Language (BSL) OAuth and WebRTC starter. It supports Google and GitHub sign in, an authenticated WebSocket signaling room, peer-to-peer video/audio for up to eight participants, and real-time chat. The interface has been redesigned for desktop and mobile.
 
-> **Current verification:** The browser code passes a JavaScript syntax check, and project JSON parses. Live BSL startup, both OAuth providers, and a group call still require BSL v1.3.4, private OAuth credentials, and participants. See [test results](docs/TEST_REPORT.md). Do not submit placeholder evidence as proof of a working call.
+> **Current verification:** Docker runs BSL v1.3.4 and serves the app through HTTPS. GitHub sign in and chat worked in a live group test. After Cloudflare TURN was configured, the user reported all three participants could see and hear each other. Google sign in and saved demo evidence remain unverified. See [test results](docs/TEST_REPORT.md).
 
 ## Laboratory objectives
 
@@ -29,7 +29,7 @@ Each member should author their own commits and pull requests. Suggested assignm
 - **Browser:** HTML, CSS, and plain JavaScript (`public/index.html`). Browser APIs handle `getUserMedia`, `RTCPeerConnection`, and WebSocket.
 - **Providers:** Google OAuth 2.0 and GitHub OAuth.
 - **Transport:** Local HTTPS/WSS on port 443, or public HTTPS/WSS through a Codespaces proxy to internal HTTP/WS on port 3000.
-- **Media:** WebRTC peer-to-peer mesh. Google STUN assists ICE discovery. A TURN service may be needed on restrictive networks; none is configured by default.
+- **Media:** WebRTC peer-to-peer mesh. Google STUN assists ICE discovery. Docker can supply Cloudflare TURN credentials to signed-in browsers for restrictive networks.
 
 ```text
 Google/GitHub OAuth ──callback──> BSL session cookie
@@ -52,6 +52,8 @@ Dockerfile              Linux BSL container image
 compose.yaml            Local HTTPS container run configuration
 .dockerignore           Excludes private files from the image build
 docker/nginx.conf        WebSocket-compatible local HTTPS proxy
+docker/turn_credentials.py  Internal Cloudflare TURN credential service
+.env.example            Safe TURN key variable template
 LICENSE                 Original MIT license
 references/             Local lab materials, ignored by Git
 docs/                   Guides, evidence directories, test report
@@ -76,7 +78,7 @@ Replace only the OAuth placeholders in the ignored `config.bzg`. Local defaults 
 
 **Codespaces:** Open the repository in a Linux x86_64 Codespace. The devcontainer installs the official Linux `.deb` and stops if its reported version is not v1.3.4. Set `serverPort = 3000`, `useTls = false`, and `baseUrl` and redirect URIs to the exact public HTTPS forwarded URL in the ignored config. Forward port 3000 with visibility appropriate for the team and OAuth providers. Then run `bzg install` and `bzg run`. Detailed steps: [deployment guide](docs/DEPLOYMENT_GUIDE.md).
 
-**Docker outside Codespaces:** Use [Docker setup](docs/DOCKER_GUIDE.md) for a local HTTPS test at `https://localhost:8443`. The image checks BSL v1.3.4 and installs the BSL package; private config and certificates are mounted at run time. For a short group test, a Cloudflare Quick Tunnel can supply a temporary public HTTPS URL. A stable public host or named tunnel is better for a repeatable demo.
+**Docker outside Codespaces:** Use [Docker setup](docs/DOCKER_GUIDE.md) for a local HTTPS test at `https://localhost:8443`. The image checks BSL v1.3.4 and installs the BSL package; private config and certificates are mounted at run time. For a short group test, a Cloudflare Quick Tunnel can supply a temporary public HTTPS URL. For media across different networks, configure the [Cloudflare TURN option](docs/DOCKER_GUIDE.md#cloudflare-turn-for-calls-across-networks). A stable public host or named tunnel is better for a repeatable demo.
 
 ## OAuth setup
 
@@ -114,7 +116,7 @@ The BSL server sets a `Secure`, `HttpOnly`, `SameSite=Lax` session cookie, valid
 - Dependency installation output: **pending** → `docs/logs/02-dependency-installation.txt` or screenshot.
 - Server startup output: **pending** → `docs/logs/03-server-running.txt` or screenshot.
 - App and OAuth screenshots: **pending genuine capture** → names in [submission checklist](docs/SUBMISSION_CHECKLIST.md).
-- Full group video and chat: **pending real group session**.
+- Full group video and chat: **working by user report; save a real screenshot and recording as evidence**.
 - Video demonstration URL: **to add after upload**.
 
 Only capture real output and redact secrets, URLs with authorization codes, cookies, and tokens. The detailed PASS/FAIL/BLOCKED/NOT TESTED matrix is in [test report](docs/TEST_REPORT.md).
@@ -128,7 +130,7 @@ Only capture real output and redact secrets, URLs with authorization codes, cook
 - **Google test user blocked:** Add every member under the External app's test users while the consent screen is in testing.
 - **Camera/mic denied:** Grant permission in browser settings and reload. HTTPS or localhost is required for media APIs.
 - **Signaling disconnects:** Check session, Origin, Codespaces port visibility, and WSS proxy support. A full eight-client room will reject another connection.
-- **Video stays disconnected:** Check ICE candidates, firewall/NAT, and whether a TURN server is required; STUN alone cannot connect all networks.
+- **Video stays disconnected:** Check ICE candidates, firewall/NAT, and whether TURN is configured; STUN alone cannot connect all networks. The Quick Tunnel carries signaling but does not relay WebRTC media.
 
 ## Attribution and license
 

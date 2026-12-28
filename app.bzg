@@ -200,10 +200,15 @@ server.onData = function (message, clientId) {
         if (kind == "signal") {
             var target = profileField(incoming, "target");
             var data = profileField(incoming, "data");
-            if (target != null && data != null && target.type == "number" && target >= 0 && target < maxParticipants &&
-                int(target) == target && target != clientId && participantSessions[target] != null &&
-                data.type == "object") {
+            // BSL's loose null equality treats numeric 0 and JSON objects as null.
+            // Validate types instead so offers and candidates can reach participant 0.
+            if (target.type == "number" && target >= 0 && target < maxParticipants &&
+                int(target) == target && target != clientId &&
+                participantSessions[target].type == "string" && data.type == "object") {
                 server.send(target, stringifyJSON({kind: "signal", from: clientId, data: data}));
+                print("Signal frame forwarded.");
+            } else {
+                print("Signal frame rejected: invalid target or data.");
             }
         } else if (kind == "chat") {
             var text = profileField(incoming, "text");
