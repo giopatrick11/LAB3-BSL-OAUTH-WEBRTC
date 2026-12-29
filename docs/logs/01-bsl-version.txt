@@ -1,0 +1,6 @@
+# Captured 2026-12-29 14:04 PST (Docker, Ubuntu 24.04 linux/amd64)
+$ bonezegei --version
+Bonezegei Script Interpreter v1.3.4
+Author: Jofel A. Batutay (Bonezegei)
+Build Version: v1.3.4a (New Repo)
+Platform: Linux

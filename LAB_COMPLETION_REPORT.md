@@ -2,7 +2,7 @@
 
 **Group:** APCIDA  
 **Date:** 6 December 2026  
-**Status:** User screenshots confirm BSL v1.3.4, a public login page, and GitHub sign in in Codespaces. Docker with a Cloudflare Quick Tunnel and TURN now supports three-person video, audio, and chat by user report. Google sign in, saved demo evidence, and submission remain pending.
+**Status:** BSL v1.3.4, `bzg install` and `bzg run` logs are saved in `docs/logs/`. Google and GitHub sign in and a three-person video/audio call with chat (Docker, Cloudflare Quick Tunnel and TURN) are shown in the [demo video](https://drive.google.com/file/d/13RxqtHeJxHOymaXexldQwXM_h78HLd_0/view).
 
 ## Requirement status
 
@@ -12,16 +12,16 @@
 | Safe config and certificate exclusion | COMPLETE | `.gitignore` and `config.example.bzg` added; ignore rules checked. No starter `config.bzg` or Git history copied. |
 | BSL backend architecture | COMPLETE in source; runtime unverified | OAuth, sessions, signaling, and chat remain in `app.bzg`. Added configurable port/TLS for a hosting proxy. |
 | BSL v1.3.4 installation | COMPLETE in Codespaces | User screenshot showed interpreter v1.3.4 on Linux; unavailable on this Mac. |
-| Google and GitHub OAuth | PARTIAL | GitHub sign in succeeded in Codespaces and local Docker by user report. Google sign in and error handling remain untested. |
+| Google and GitHub OAuth | COMPLETE | Google and GitHub sign in both shown in the [demo video](https://drive.google.com/file/d/13RxqtHeJxHOymaXexldQwXM_h78HLd_0/view). |
 | Local HTTPS | COMPLETE for startup | The local Docker HTTPS endpoint returned HTTP 200 and the user signed in through the local page. |
 | Shared Codespaces HTTPS/WSS | PARTIAL | Public HTTPS page and GitHub callback worked. WSS signaling still disconnected on Join Call after the Host-checked proxy Origin fix was deployed; inspect the BSL server log. |
-| Docker alternative | COMPLETE for live group test by user report | The Ubuntu 24.04 image built with BSL v1.3.4, local HTTPS returned HTTP 200, and GitHub sign in worked. Through the public tunnel and Cloudflare TURN, the user reported a three-person video/audio call and chat. Saved evidence remains pending. |
-| Cloudflare Quick Tunnel | COMPLETE for live group test by user report | Public HTTPS, GitHub sign in, and chat worked by user screenshots. Nginx normalizes the WebSocket header spelling BSL expects; a type-based BSL signal guard forwards WebRTC frames; Cloudflare TURN supplies relay credentials. The user reported all three participants could see and hear each other. |
+| Docker alternative | COMPLETE | The Ubuntu 24.04 image builds with BSL v1.3.4, `bzg install` succeeds, and the HTTPS endpoint returns HTTP 200 (logs in `docs/logs/`). Through the public tunnel and Cloudflare TURN the group held a three-person video/audio call with chat. |
+| Cloudflare Quick Tunnel | COMPLETE | Public HTTPS, sign in, and chat worked. Nginx normalizes the WebSocket header spelling BSL expects; a type-based BSL signal guard forwards WebRTC frames; Cloudflare TURN supplies relay credentials so all three participants could see and hear each other. |
 | Login UI redesign | COMPLETE on desktop; mobile test pending | User screenshot showed branded login page. |
-| Video calling and chat redesign | COMPLETE in source; live test pending | Responsive grid, local preview, avatars/fallbacks, controls, count/status, drawer, chat bubbles. |
-| Full group video call | COMPLETE by user report | All three members joined the public room and the user reported each could see and hear both others after Cloudflare TURN was enabled. A browser relay candidate test returned true. Record and save the final demo evidence before submission. |
-| README and guides | PARTIAL | Written with explicit missing outputs, usernames, contributions, screenshots, and video URL. |
-| GitHub group repository and MOLE submission | PARTIAL | The group repository and two commits exist on GitHub. MOLE submission and final evidence remain pending. |
+| Video calling and chat redesign | COMPLETE | Responsive grid, local preview, avatars/fallbacks, controls, count/status, drawer, chat bubbles. Tested live in the demo video. |
+| Full group video call | COMPLETE | All three members joined the public room and could see and hear each other after Cloudflare TURN was enabled; recorded in the [demo video](https://drive.google.com/file/d/13RxqtHeJxHOymaXexldQwXM_h78HLd_0/view). |
+| README and guides | COMPLETE | Members, usernames, contributions, setup, code snippets, terminal logs and demo video link are in `README.md`. |
+| GitHub group repository and MOLE submission | READY | Public group repository with commits from all three members; [demo video](https://drive.google.com/file/d/13RxqtHeJxHOymaXexldQwXM_h78HLd_0/view) uploaded. Submit both links on MOLE. |
 
 ## Files created or modified
 
@@ -41,7 +41,7 @@
 
 ## Actual verification
 
-JavaScript syntax, JSON syntax, static DOM IDs/routes, and ignore rules passed locally. User screenshots show a successful BSL v1.3.4 check, rendered desktop UI, and GitHub sign in in Codespaces. A Codespaces Join Call attempt showed `Signaling disconnected`; the Docker tunnel path is the tested path. Local BSL commands returned `command not found`. The Docker image built, its HTTPS endpoint returned HTTP 200, Nginx protected `/api/ice` from unsigned visitors, and a signed-in browser gathered a Cloudflare TURN relay candidate. The user reported a working three-person video/audio call and chat. See [test report](docs/TEST_REPORT.md) for evidence limits.
+JavaScript syntax, JSON syntax, static DOM IDs/routes, and ignore rules passed locally. A Codespaces Join Call attempt showed `Signaling disconnected`, so Docker with a Cloudflare Quick Tunnel is the tested deployment path. The Docker image builds with BSL v1.3.4, `bzg install` succeeds, its HTTPS endpoint returns HTTP 200, Nginx protects `/api/ice` from unsigned visitors, and a signed-in browser gathered a Cloudflare TURN relay candidate. The three-person video/audio call and chat are recorded in the demo video. See [test report](docs/TEST_REPORT.md).
 
 ## Exact next commands
 

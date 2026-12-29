@@ -4,7 +4,7 @@
 
 SyncMeet is a browser-based team meeting room built on the instructor's Bonezegei Scripting Language (BSL) OAuth and WebRTC starter. It supports Google and GitHub sign in, an authenticated WebSocket signaling room, peer-to-peer video/audio for up to eight participants, and real-time chat. The interface has been redesigned for desktop and mobile.
 
-> **Current verification:** Docker runs BSL v1.3.4 and serves the app through HTTPS. GitHub sign in and chat worked in a live group test. After Cloudflare TURN was configured, the user reported all three participants could see and hear each other. Google sign in and saved demo evidence remain unverified. See [test results](docs/TEST_REPORT.md).
+> **Verification:** Docker runs BSL v1.3.4 and serves the app over HTTPS. Google and GitHub sign in, chat, and a full three-member video call with Cloudflare TURN were tested live and recorded in the [demo video](https://drive.google.com/file/d/13RxqtHeJxHOymaXexldQwXM_h78HLd_0/view). See [test results](docs/TEST_REPORT.md).
 
 ## Laboratory objectives
 
@@ -17,7 +17,7 @@ SyncMeet is a browser-based team meeting room built on the instructor's Bonezege
 
 | Member | GitHub username | Actual contributions |
 | --- | --- | --- |
-| Gio Patrick G. Cimeni | **giopatrick11** | **To verify from commits/PRs** |
+| Gio Patrick G. Cimeni | giopatrick11 | Set up the repository from the starter, redesigned the login, video call and chat UI in `public/index.html`, added `serverPort`/`useTls` support to `app.bzg`, fixed Codespaces signaling origin checks, built the Docker/nginx HTTPS setup, and added the Cloudflare TURN relay and the signaling fix for participant 0. |
 | Jhunren Apiag | Jhunyy | Tested the Google sign-in (OAuth) login flow and co-tested the microphone and camera functionality for video and audio calls. |
 | Edison Dasok | EdisonDasok | Tested the Github sign-in login flow and co-tested the microphone and camera functionality for video and audio calls. |
 
@@ -112,12 +112,57 @@ The BSL server sets a `Secure`, `HttpOnly`, `SameSite=Lax` session cookie, valid
 
 ## Evidence and test results
 
-- Runtime version output: **pending real Linux/Windows execution** → `docs/logs/01-bsl-version.txt` or screenshot `docs/screenshots/01-bsl-version.png`.
-- Dependency installation output: **pending** → `docs/logs/02-dependency-installation.txt` or screenshot.
-- Server startup output: **pending** → `docs/logs/03-server-running.txt` or screenshot.
-- App and OAuth screenshots: **pending genuine capture** → names in [submission checklist](docs/SUBMISSION_CHECKLIST.md).
-- Full group video and chat: **working by user report; save a real screenshot and recording as evidence**.
-- Video demonstration URL: **to add after upload**.
+### Demo video
+
+**Full-group live demo:** https://drive.google.com/file/d/13RxqtHeJxHOymaXexldQwXM_h78HLd_0/view
+
+### Screenshots
+
+**Redesigned login screen**
+
+![SyncMeet login screen with Google and GitHub sign-in buttons](docs/screenshots/01-login.png)
+
+**Signed in through OAuth: all three members in one call**
+
+The header shows the signed-in user (Gio Cimeni). The remote tiles show each member's OAuth profile: Jhunren Apiag's Google profile photo and Edison Dasok's GitHub avatar.
+
+![Meeting room with three participants signed in through Google and GitHub](docs/screenshots/02-group-call-oauth-users.png)
+
+**Mobile view (Edison, signed in with GitHub)**
+
+![Mobile meeting room seen from Edison's phone](docs/screenshots/03-mobile-edison-github.png)
+
+**Group video call with real-time chat**
+
+![Three-person call with chat messages from every member](docs/screenshots/04-group-call-chat.png)
+
+### Terminal output logs
+
+Captured in Docker (Ubuntu 24.04, linux/amd64). Full logs are in [docs/logs](docs/logs).
+
+```text
+$ bonezegei --version
+Bonezegei Script Interpreter v1.3.4
+Author: Jofel A. Batutay (Bonezegei)
+Build Version: v1.3.4a (New Repo)
+Platform: Linux
+```
+
+```text
+$ bzg install
+Reading dependencies from package.json...
+  Installed   'http' for arch=x86
+```
+
+```text
+$ bzg run
+Running 1 script(s) concurrently...
+[bzg run] Starting 'start': bonezegei app.bzg
+[bzg] calling bzg_native_init in lib/http/http.so
+Open https://uniform-contain-char-drama.trycloudflare.com
+```
+
+The server started with TLS enabled (`useTls = true`, port 443) and returned HTTP 200 for `https://localhost/` inside the container. The public URL was a temporary Cloudflare Quick Tunnel used for the group test.
 
 Only capture real output and redact secrets, URLs with authorization codes, cookies, and tokens. The detailed PASS/FAIL/BLOCKED/NOT TESTED matrix is in [test report](docs/TEST_REPORT.md).
 

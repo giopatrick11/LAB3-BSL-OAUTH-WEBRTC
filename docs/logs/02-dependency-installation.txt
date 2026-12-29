@@ -1,0 +1,5 @@
+# Captured 2026-12-29 14:04 PST (Docker, Ubuntu 24.04 linux/amd64)
+$ bzg install
+Reading dependencies from package.json...
+  Installed   'http' for arch=x86
+(exit code: 0)

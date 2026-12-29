@@ -1,0 +1,9 @@
+# Captured 2026-12-29 14:05 PST (Docker, Ubuntu 24.04 linux/amd64, private config.bzg and cert/ mounted read-only)
+$ bzg run
+Running 1 script(s) concurrently...
+[bzg run] Starting 'start': bonezegei app.bzg
+[bzg] calling bzg_native_init in lib/http/http.so
+Open https://uniform-contain-char-drama.trycloudflare.com
+
+$ curl -sk -o /dev/null -w "%{http_code}" https://localhost:443/   # inside the container
+200
