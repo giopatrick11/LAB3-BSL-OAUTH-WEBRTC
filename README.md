@@ -18,7 +18,7 @@ SyncMeet is a browser-based team meeting room built on the instructor's Bonezege
 | Member | GitHub username | Actual contributions |
 | --- | --- | --- |
 | Gio Patrick G. Cimeni | **To add** | **To verify from commits/PRs** |
-| Jhunren Apiag | **To add** | **To verify from commits/PRs** |
+| Jhunren Apiag | Jhunyy | Tested the Google sign-in (OAuth) login flow and co-tested the microphone and camera functionality for video and audio calls. |
 | Edison Dasok | **To add** | **To verify from commits/PRs** |
 
 Each member should author their own commits and pull requests. Suggested assignments are in [group contributions](docs/GROUP_CONTRIBUTIONS.md).
